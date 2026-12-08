@@ -1,0 +1,2541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CLASSIFIED // CODENAMES OPERATION</title>
+    <!-- Tactical Monospace and Top-Secret Stencil Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Share+Tech+Mono&family=Special+Elite&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: #07090d;
+            --panel-bg: #10151f;
+            --panel-header: #171e2c;
+            --border-color: #242f42;
+            --border-highlight: #3b4d6b;
+            --text-color: #c9d6e6;
+            --text-muted: #6b7c96;
+            --accent-gold: #e5b32a;
+            --accent-gold-glow: rgba(229, 179, 42, 0.35);
+            --red-team: #e23b3b;
+            --red-glow: rgba(226, 59, 59, 0.45);
+            --red-bg: #291013;
+            --blue-team: #2e7fe8;
+            --blue-glow: rgba(46, 127, 232, 0.45);
+            --blue-bg: #0d1a2d;
+            --neutral-card: #455065;
+            --neutral-bg: #19202a;
+            --assassin-card: #08090b;
+            --card-hidden: #141b26;
+            --card-hover: #1c2636;
+            --crt-scanline: rgba(0, 255, 100, 0.02);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Share Tech Mono', monospace;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 12px;
+            position: relative;
+            background-image: 
+                radial-gradient(circle at 50% 30%, rgba(20, 32, 52, 0.6) 0%, rgba(5, 7, 10, 0.95) 100%),
+                linear-gradient(var(--crt-scanline) 50%, rgba(0, 0, 0, 0.35) 50%);
+            background-size: 100% 100%, 100% 4px;
+            overflow-x: hidden;
+        }
+
+        /* Tactical Header Bar */
+        .top-navbar {
+            width: 100%;
+            max-width: 1080px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 16px;
+            background: rgba(16, 21, 31, 0.85);
+            backdrop-filter: blur(8px);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            margin-bottom: 12px;
+            font-size: 0.82rem;
+            letter-spacing: 1px;
+            z-index: 10;
+        }
+
+        .system-status {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: #00ff66;
+            box-shadow: 0 0 8px #00ff66;
+            animation: pulse-green 2s infinite;
+        }
+
+        @keyframes pulse-green {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.4; transform: scale(0.85); }
+        }
+
+        .nav-controls {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .nav-btn {
+            background: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--text-color);
+            padding: 4px 10px;
+            font-size: 0.75rem;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .nav-btn:hover {
+            border-color: var(--accent-gold);
+            color: var(--accent-gold);
+            background: rgba(229, 179, 42, 0.1);
+        }
+
+        /* Screens container */
+        .screen {
+            display: none;
+            width: 100%;
+            max-width: 1080px;
+            flex-direction: column;
+            align-items: center;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .screen.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .panel {
+            background: var(--panel-bg);
+            border: 1px solid var(--border-color);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+            padding: 28px;
+            border-radius: 8px;
+            width: 100%;
+            max-width: 720px;
+            position: relative;
+        }
+
+        .panel::before {
+            content: "SECURE FILE // EYES ONLY";
+            position: absolute;
+            top: -11px;
+            left: 24px;
+            background: var(--accent-gold);
+            color: #000;
+            font-size: 0.68rem;
+            font-weight: 700;
+            padding: 2px 8px;
+            letter-spacing: 2px;
+            border-radius: 2px;
+            font-family: 'Chakra Petch', sans-serif;
+        }
+
+        h1 {
+            font-family: 'Special Elite', cursive;
+            color: #fff;
+            text-align: center;
+            font-size: 2.1rem;
+            margin-bottom: 6px;
+            letter-spacing: 2px;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.25);
+        }
+
+        .subtitle {
+            text-align: center;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-bottom: 22px;
+            letter-spacing: 1px;
+        }
+
+        .preset-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .preset-btn {
+            background: #151c27;
+            border: 1px solid var(--border-color);
+            color: var(--text-color);
+            padding: 6px 12px;
+            font-size: 0.75rem;
+            cursor: pointer;
+            border-radius: 4px;
+            letter-spacing: 1px;
+            transition: all 0.2s;
+        }
+
+        .preset-btn:hover, .preset-btn.active {
+            border-color: var(--accent-gold);
+            color: #000;
+            background: var(--accent-gold);
+            font-weight: bold;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--accent-gold);
+            font-size: 0.82rem;
+            letter-spacing: 1px;
+            font-weight: bold;
+        }
+
+        textarea {
+            width: 100%;
+            height: 110px;
+            background: #090c10;
+            border: 1px solid var(--border-color);
+            color: #00ff77;
+            padding: 12px;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 0.85rem;
+            resize: vertical;
+            outline: none;
+            border-radius: 4px;
+            line-height: 1.4;
+            transition: border-color 0.2s;
+        }
+
+        textarea:focus {
+            border-color: var(--accent-gold);
+            box-shadow: 0 0 10px rgba(229, 179, 42, 0.2);
+        }
+
+        .settings-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 12px;
+            margin-bottom: 22px;
+        }
+
+        .setting-box {
+            background: #0b0e14;
+            padding: 12px 14px;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .setting-label {
+            font-size: 0.8rem;
+            letter-spacing: 0.5px;
+            color: var(--text-color);
+        }
+
+        .setting-desc {
+            font-size: 0.68rem;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 44px;
+            height: 22px;
+            flex-shrink: 0;
+        }
+
+        .switch input { opacity: 0; width: 0; height: 0; }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-color: #222b3b;
+            transition: .25s;
+            border-radius: 22px;
+            border: 1px solid #33425b;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 16px; width: 16px;
+            left: 2px; bottom: 2px;
+            background-color: #c9d6e6;
+            transition: .25s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider { background-color: var(--red-team); border-color: #ff5e5e; }
+        input:checked + .slider:before { transform: translateX(22px); background-color: #fff; }
+
+        select.tactical-select {
+            background: #151c27;
+            color: var(--accent-gold);
+            border: 1px solid var(--border-color);
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.78rem;
+            outline: none;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: var(--accent-gold);
+            color: #000;
+            border: none;
+            padding: 14px 24px;
+            font-size: 1.05rem;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            letter-spacing: 2px;
+            transition: all 0.2s;
+            border-radius: 4px;
+            box-shadow: 0 0 16px rgba(229, 179, 42, 0.35);
+            font-family: 'Chakra Petch', sans-serif;
+            text-transform: uppercase;
+        }
+
+        .btn-primary:hover {
+            background: #ffdf6b;
+            box-shadow: 0 0 24px rgba(255, 223, 107, 0.55);
+            transform: translateY(-1px);
+        }
+
+        /* Streamlined Single-Line HUD Bar */
+        .hud-bar {
+            width: 100%;
+            display: flex;
+            flex-wrap: nowrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(135deg, rgba(16, 22, 33, 0.95) 0%, rgba(10, 14, 22, 0.98) 100%);
+            padding: 5px 12px;
+            min-height: 40px;
+            border: 1px solid var(--border-color);
+            border-left: 4px solid var(--accent-gold);
+            border-radius: 6px;
+            margin-bottom: 10px;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.55);
+            overflow-x: auto;
+        }
+
+        .turn-box {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
+        .turn-tag {
+            font-family: 'Chakra Petch', sans-serif;
+            font-size: 0.88rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 3px 8px;
+            border-radius: 4px;
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid currentColor;
+            white-space: nowrap;
+        }
+
+        .turn-tag.red {
+            color: #ff5252;
+            text-shadow: 0 0 12px var(--red-glow);
+            border-color: rgba(226, 59, 59, 0.4);
+        }
+
+        .turn-tag.blue {
+            color: #4da3ff;
+            text-shadow: 0 0 12px var(--blue-glow);
+            border-color: rgba(46, 127, 232, 0.4);
+        }
+
+        .score-pill-container {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
+        .score-pill {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 3px 10px;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 0.82rem;
+            border: 1px solid transparent;
+            font-family: 'Chakra Petch', sans-serif;
+            letter-spacing: 0.8px;
+            white-space: nowrap;
+        }
+
+        .score-pill.red {
+            background: rgba(226, 59, 59, 0.15);
+            color: #ff7676;
+            border-color: rgba(226, 59, 59, 0.4);
+            box-shadow: 0 0 10px rgba(226, 59, 59, 0.15);
+        }
+
+        .score-pill.blue {
+            background: rgba(46, 127, 232, 0.15);
+            color: #7ab6ff;
+            border-color: rgba(46, 127, 232, 0.4);
+            box-shadow: 0 0 10px rgba(46, 127, 232, 0.15);
+        }
+
+        .timer-display {
+            font-family: 'Chakra Petch', monospace;
+            font-size: 0.86rem;
+            font-weight: 700;
+            color: #a3b8d8;
+            padding: 3px 8px;
+            background: #070a0f;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            letter-spacing: 0.8px;
+            white-space: nowrap;
+        }
+
+        .timer-display.critical {
+            color: #ff3838;
+            border-color: #ff3838;
+            animation: pulse-red 1s infinite;
+        }
+
+        @keyframes pulse-red {
+            0%, 100% { box-shadow: 0 0 6px rgba(255, 56, 56, 0.35); }
+            50% { box-shadow: 0 0 16px rgba(255, 56, 56, 0.9); }
+        }
+
+        /* Clue Broadcast Bar */
+        .clue-banner {
+            width: 100%;
+            background: linear-gradient(90deg, #0a0e16 0%, #111723 50%, #0a0e16 100%);
+            border: 1px solid var(--border-color);
+            border-top: 1px solid var(--border-highlight);
+            border-radius: 6px;
+            padding: 10px 18px;
+            margin-bottom: 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+            position: relative;
+        }
+
+        .clue-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.88rem;
+        }
+
+        .clue-badge {
+            background: var(--accent-gold);
+            color: #05070a;
+            font-weight: 800;
+            padding: 3px 8px;
+            border-radius: 3px;
+            font-size: 0.72rem;
+            letter-spacing: 1.5px;
+            font-family: 'Chakra Petch', sans-serif;
+        }
+
+        .clue-content {
+            color: #fff;
+            font-weight: bold;
+            letter-spacing: 1.5px;
+            font-size: 1rem;
+            text-shadow: 0 0 8px rgba(255, 255, 255, 0.2);
+        }
+
+        .clue-inputs {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tactical-input {
+            background: #06090e;
+            border: 1px solid var(--border-color);
+            color: #00ff88;
+            padding: 7px 12px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            outline: none;
+            letter-spacing: 1.2px;
+            font-family: 'Share Tech Mono', monospace;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .tactical-input:focus {
+            border-color: var(--accent-gold);
+            box-shadow: 0 0 10px rgba(229, 179, 42, 0.25);
+        }
+
+        .btn-action {
+            background: #151e2c;
+            border: 1px solid var(--border-highlight);
+            color: var(--text-color);
+            padding: 7px 14px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            border-radius: 4px;
+            letter-spacing: 1.2px;
+            transition: all 0.2s;
+            font-weight: bold;
+            font-family: 'Chakra Petch', sans-serif;
+        }
+
+        .btn-action:hover {
+            background: var(--border-highlight);
+            color: #fff;
+            box-shadow: 0 0 10px rgba(59, 77, 107, 0.5);
+        }
+
+        .btn-pass-turn {
+            background: #2b1418;
+            border-color: #5c242c;
+            color: #ff9898;
+        }
+
+        .btn-pass-turn:hover {
+            background: #4a1c24;
+            border-color: #ff4747;
+            color: #fff;
+            box-shadow: 0 0 12px rgba(255, 71, 71, 0.4);
+        }
+
+        .game-layout {
+            display: flex;
+            gap: 18px;
+            width: 100%;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .grid-wrapper {
+            flex: 1;
+            max-width: 820px;
+            width: 100%;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 10px;
+            width: 100%;
+            aspect-ratio: 5 / 4.1;
+        }
+
+        .card {
+            background: linear-gradient(145deg, #131a26 0%, #0d121b 100%);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 12px 8px;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.18s ease, box-shadow 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+        }
+
+        /* Subtle top highlight */
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.18) 50%, transparent 100%);
+        }
+
+        /* Corner crosshairs */
+        .card-crosshair {
+            position: absolute;
+            top: 4px;
+            right: 6px;
+            font-size: 0.55rem;
+            color: var(--accent-gold);
+            opacity: 0.35;
+            pointer-events: none;
+        }
+
+        .card:hover:not(.revealed):not(.spymaster-card) {
+            transform: translateY(-3px) scale(1.02);
+            background: linear-gradient(145deg, #1c2637 0%, #141c29 100%);
+            border-color: var(--accent-gold);
+            box-shadow: 0 10px 22px rgba(0, 0, 0, 0.7), 0 0 12px rgba(229, 179, 42, 0.2);
+        }
+
+        /* Enlarged Biology Keywords for High Visibility */
+        .card-word {
+            font-size: 1.15rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            color: #e5edf7;
+            word-break: break-word;
+            z-index: 2;
+            line-height: 1.18;
+            font-family: 'Chakra Petch', sans-serif;
+            text-transform: uppercase;
+            padding: 0 4px;
+        }
+
+        .card-status-badge {
+            font-size: 0.62rem;
+            letter-spacing: 1.5px;
+            color: var(--text-muted);
+            margin-top: 5px;
+            opacity: 0.75;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        /* Revealed States */
+        .card.revealed {
+            cursor: default;
+            animation: cardFlip 0.35s ease;
+        }
+
+        @keyframes cardFlip {
+            0% { transform: scale(0.94) rotateX(25deg); opacity: 0.6; }
+            100% { transform: scale(1) rotateX(0deg); opacity: 1; }
+        }
+
+        .card.revealed-red {
+            background: linear-gradient(145deg, #e23b3b 0%, #9e1f1f 100%) !important;
+            border-color: #ff8888 !important;
+            color: #fff !important;
+            box-shadow: 0 0 20px var(--red-glow), inset 0 0 12px rgba(0, 0, 0, 0.4);
+        }
+        .card.revealed-red .card-word { color: #ffffff; text-shadow: 0 1px 3px rgba(0,0,0,0.7); }
+        .card.revealed-red .card-status-badge { color: #ffdede; opacity: 0.9; }
+
+        .card.revealed-blue {
+            background: linear-gradient(145deg, #2e7fe8 0%, #184fa6 100%) !important;
+            border-color: #91c6ff !important;
+            color: #fff !important;
+            box-shadow: 0 0 20px var(--blue-glow), inset 0 0 12px rgba(0, 0, 0, 0.4);
+        }
+        .card.revealed-blue .card-word { color: #ffffff; text-shadow: 0 1px 3px rgba(0,0,0,0.7); }
+        .card.revealed-blue .card-status-badge { color: #deeaff; opacity: 0.9; }
+
+        .card.revealed-neutral {
+            background: linear-gradient(145deg, #444e62 0%, #29303d 100%) !important;
+            border-color: #71809a !important;
+            color: #cdd6e5 !important;
+        }
+        .card.revealed-neutral .card-word { color: #e2e8f0; }
+        .card.revealed-neutral .card-status-badge { color: #94a3b8; }
+
+        .card.revealed-assassin {
+            background: #070000 !important;
+            border: 2px solid #ff2222 !important;
+            box-shadow: 0 0 30px rgba(255, 0, 0, 0.85), inset 0 0 20px rgba(255, 0, 0, 0.4) !important;
+        }
+        .card.revealed-assassin .card-word { color: #ff4747; text-shadow: 0 0 10px #ff0000; }
+        .card.revealed-assassin .card-status-badge { color: #ff6666; font-weight: bold; }
+        .card.revealed-assassin::after {
+            content: "☠";
+            position: absolute;
+            font-size: 3.5rem;
+            color: #ff0000;
+            opacity: 0.28;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+        }
+
+        /* Spymaster View Specific Styling */
+        body.spymaster-mode .card {
+            cursor: default !important;
+        }
+        .card.key-red {
+            border: 2px solid var(--red-team);
+            background: linear-gradient(145deg, #2c0e12 0%, #190709 100%);
+        }
+        .card.key-red .card-word { color: #ff8e8e; }
+
+        .card.key-blue {
+            border: 2px solid var(--blue-team);
+            background: linear-gradient(145deg, #0e1e35 0%, #07101d 100%);
+        }
+        .card.key-blue .card-word { color: #8ec3ff; }
+
+        .card.key-neutral {
+            border: 1px dashed var(--neutral-card);
+            background: #12161f;
+        }
+        .card.key-neutral .card-word { color: #8c98a9; }
+
+        .card.key-assassin {
+            border: 2px solid #ff2626;
+            background: linear-gradient(145deg, #2b0303 0%, #150000 100%);
+        }
+        .card.key-assassin .card-word { color: #ff4d4d; font-weight: 800; }
+
+        body.spymaster-mode .card.revealed {
+            opacity: 0.25;
+            text-decoration: line-through;
+            border-style: dotted !important;
+        }
+
+        .sidebar {
+            width: 220px;
+            background: linear-gradient(145deg, #101520 0%, #0b0f17 100%);
+            border: 1px solid var(--border-color);
+            padding: 16px;
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 14px;
+            text-align: center;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+            position: relative;
+        }
+
+        .turn-box {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .turn-tag {
+            font-family: 'Chakra Petch', sans-serif;
+            font-size: 1.15rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .turn-tag.red {
+            color: var(--red-team);
+            text-shadow: 0 0 10px var(--red-glow);
+        }
+
+        .turn-tag.blue {
+            color: var(--blue-team);
+            text-shadow: 0 0 10px var(--blue-glow);
+        }
+
+        .score-pill-container {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .score-pill {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 0.95rem;
+            border: 1px solid transparent;
+        }
+
+        .score-pill.red {
+            background: rgba(226, 59, 59, 0.15);
+            color: #ff6b6b;
+            border-color: rgba(226, 59, 59, 0.35);
+        }
+
+        .score-pill.blue {
+            background: rgba(46, 127, 232, 0.15);
+            color: #6fb0ff;
+            border-color: rgba(46, 127, 232, 0.35);
+        }
+
+        .timer-display {
+            font-family: 'Chakra Petch', monospace;
+            font-size: 1rem;
+            color: #9eb1cf;
+            padding: 4px 10px;
+            background: #090c10;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .timer-display.critical {
+            color: #ff4747;
+            border-color: #ff4747;
+            animation: pulse-red 1s infinite;
+        }
+
+        @keyframes pulse-red {
+            0%, 100% { box-shadow: 0 0 4px rgba(255, 71, 71, 0.3); }
+            50% { box-shadow: 0 0 12px rgba(255, 71, 71, 0.8); }
+        }
+
+        /* Clue Broadcast Bar */
+        .clue-banner {
+            width: 100%;
+            background: #0b0f17;
+            border: 1px dashed var(--border-highlight);
+            border-radius: 6px;
+            padding: 10px 16px;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .clue-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.85rem;
+        }
+
+        .clue-badge {
+            background: var(--accent-gold);
+            color: #000;
+            font-weight: bold;
+            padding: 2px 6px;
+            border-radius: 2px;
+            font-size: 0.72rem;
+            letter-spacing: 1px;
+        }
+
+        .clue-content {
+            color: #fff;
+            font-weight: bold;
+            letter-spacing: 1.5px;
+            font-size: 0.95rem;
+        }
+
+        .clue-inputs {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tactical-input {
+            background: #080b10;
+            border: 1px solid var(--border-color);
+            color: #fff;
+            padding: 6px 10px;
+            border-radius: 4px;
+            font-size: 0.82rem;
+            outline: none;
+            letter-spacing: 1px;
+        }
+
+        .tactical-input:focus {
+            border-color: var(--accent-gold);
+        }
+
+        .btn-action {
+            background: #172130;
+            border: 1px solid var(--border-highlight);
+            color: var(--text-color);
+            padding: 6px 14px;
+            font-size: 0.78rem;
+            cursor: pointer;
+            border-radius: 4px;
+            letter-spacing: 1px;
+            transition: all 0.2s;
+            font-weight: bold;
+        }
+
+        .btn-action:hover {
+            background: var(--border-highlight);
+            color: #fff;
+        }
+
+        .btn-pass-turn {
+            background: #331f24;
+            border-color: #632e36;
+            color: #ff9898;
+        }
+
+        .btn-pass-turn:hover {
+            background: #4d232c;
+            border-color: #ff5e5e;
+            color: #fff;
+        }
+
+        .game-layout {
+            display: flex;
+            gap: 16px;
+            width: 100%;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .grid-wrapper {
+            flex: 1;
+            max-width: 820px;
+            width: 100%;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 10px;
+            width: 100%;
+            aspect-ratio: 5 / 4.2;
+        }
+
+        .card {
+            background: var(--card-hidden);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 10px 8px;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.15s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .card:hover:not(.revealed):not(.spymaster-card) {
+            transform: translateY(-3px);
+            background: var(--card-hover);
+            border-color: var(--border-highlight);
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.6);
+        }
+
+        .card-word {
+            font-size: 0.88rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: #e1e7f0;
+            word-break: break-word;
+            z-index: 2;
+            line-height: 1.25;
+        }
+
+        .card-status-badge {
+            font-size: 0.62rem;
+            letter-spacing: 1.5px;
+            color: var(--text-muted);
+            margin-top: 4px;
+            opacity: 0.7;
+            text-transform: uppercase;
+        }
+
+        /* Revealed States */
+        .card.revealed {
+            cursor: default;
+            animation: cardFlip 0.35s ease;
+        }
+
+        @keyframes cardFlip {
+            0% { transform: scale(0.96) rotateX(25deg); opacity: 0.7; }
+            100% { transform: scale(1) rotateX(0deg); opacity: 1; }
+        }
+
+        .card.revealed-red {
+            background: var(--red-team) !important;
+            border-color: #ff8080 !important;
+            color: #fff !important;
+            box-shadow: 0 0 16px var(--red-glow);
+        }
+        .card.revealed-red .card-word { color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,0.5); }
+        .card.revealed-red .card-status-badge { color: #ffd6d6; }
+
+        .card.revealed-blue {
+            background: var(--blue-team) !important;
+            border-color: #8ac0ff !important;
+            color: #fff !important;
+            box-shadow: 0 0 16px var(--blue-glow);
+        }
+        .card.revealed-blue .card-word { color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,0.5); }
+        .card.revealed-blue .card-status-badge { color: #d6e8ff; }
+
+        .card.revealed-neutral {
+            background: var(--neutral-card) !important;
+            border-color: #67758e !important;
+            color: #cbd5e1 !important;
+        }
+        .card.revealed-neutral .card-word { color: #cbd5e1; }
+        .card.revealed-neutral .card-status-badge { color: #94a3b8; }
+
+        .card.revealed-assassin {
+            background: #0d0000 !important;
+            border: 2px solid #ff1a1a !important;
+            box-shadow: 0 0 25px rgba(255, 0, 0, 0.8) !important;
+        }
+        .card.revealed-assassin .card-word { color: #ff3333; text-shadow: 0 0 8px #ff0000; }
+        .card.revealed-assassin .card-status-badge { color: #ff5555; font-weight: bold; }
+        .card.revealed-assassin::after {
+            content: "☠";
+            position: absolute;
+            font-size: 3.5rem;
+            color: #ff0000;
+            opacity: 0.22;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+        }
+
+        /* Spymaster View Specific Styling */
+        body.spymaster-mode .card {
+            cursor: default !important;
+        }
+        .card.key-red {
+            border: 2px solid var(--red-team);
+            background: #240c0f;
+        }
+        .card.key-red .card-word { color: #ff8e8e; }
+
+        .card.key-blue {
+            border: 2px solid var(--blue-team);
+            background: #09182b;
+        }
+        .card.key-blue .card-word { color: #8ec3ff; }
+
+        .card.key-neutral {
+            border: 1px dashed var(--neutral-card);
+            background: #14171d;
+        }
+        .card.key-neutral .card-word { color: #8c98a9; }
+
+        .card.key-assassin {
+            border: 2px solid #ff2626;
+            background: #200404;
+        }
+        .card.key-assassin .card-word { color: #ff4747; font-weight: 800; }
+
+        body.spymaster-mode .card.revealed {
+            opacity: 0.25;
+            text-decoration: line-through;
+            border-style: dotted !important;
+        }
+
+        .sidebar {
+            width: 220px;
+            background: var(--panel-bg);
+            border: 1px solid var(--border-color);
+            padding: 16px;
+            border-radius: 6px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 14px;
+            text-align: center;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+        }
+
+        .sidebar-title {
+            font-family: 'Chakra Petch', sans-serif;
+            font-size: 0.85rem;
+            color: var(--accent-gold);
+            letter-spacing: 1.5px;
+            font-weight: 700;
+        }
+
+        .sidebar-desc {
+            font-size: 0.68rem;
+            color: var(--text-muted);
+            line-height: 1.35;
+        }
+
+        .copy-link-btn {
+            width: 100%;
+            background: #151c27;
+            border: 1px solid var(--border-color);
+            color: var(--accent-gold);
+            padding: 6px 10px;
+            font-size: 0.72rem;
+            border-radius: 4px;
+            cursor: pointer;
+            letter-spacing: 1px;
+            transition: all 0.2s;
+        }
+
+        .copy-link-btn:hover {
+            background: var(--accent-gold);
+            color: #000;
+            font-weight: bold;
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            background: rgba(4, 6, 9, 0.96);
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 200;
+            padding: 20px;
+            text-align: center;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .overlay.active {
+            display: flex;
+        }
+
+        .overlay-card {
+            background: var(--panel-bg);
+            border: 1px solid var(--border-color);
+            padding: 36px 32px;
+            border-radius: 8px;
+            max-width: 540px;
+            width: 100%;
+            position: relative;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.85);
+        }
+
+        .overlay-title {
+            font-family: 'Special Elite', cursive;
+            font-size: 2.8rem;
+            margin-bottom: 8px;
+            letter-spacing: 2px;
+        }
+
+        .overlay-subtitle {
+            font-size: 1.05rem;
+            margin-bottom: 24px;
+            letter-spacing: 1px;
+            color: var(--text-color);
+            line-height: 1.4;
+        }
+
+        .stats-summary {
+            background: #090c10;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 14px;
+            margin-bottom: 24px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            text-align: left;
+            font-size: 0.8rem;
+        }
+
+        .stat-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .stat-name {
+            color: var(--text-muted);
+            font-size: 0.7rem;
+            letter-spacing: 0.5px;
+        }
+
+        .stat-val {
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: var(--accent-gold);
+            font-family: 'Chakra Petch', sans-serif;
+        }
+
+        /* Radar radar effect for victory */
+        .radar-sweep {
+            position: absolute;
+            width: 280px;
+            height: 280px;
+            border-radius: 50%;
+            border: 1px solid rgba(0, 255, 100, 0.25);
+            background: conic-gradient(from 0deg, rgba(0, 255, 100, 0.18) 0deg, transparent 65deg);
+            animation: spin 3s linear infinite;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        @keyframes spin {
+            100% { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+
+        .lockout-bg {
+            animation: alarmFlash 1s infinite alternate;
+        }
+
+        @keyframes alarmFlash {
+            0% { background: rgba(25, 0, 0, 0.96); }
+            100% { background: rgba(70, 0, 0, 0.96); }
+        }
+
+        /* Pass-and-Play Peek Modal */
+        .peek-modal {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            background: rgba(0, 0, 0, 0.85);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 150;
+            padding: 20px;
+        }
+
+        .peek-modal.active {
+            display: flex;
+        }
+
+        /* Tactical Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            background: #172233;
+            border: 1px solid var(--accent-gold);
+            color: #fff;
+            padding: 10px 18px;
+            border-radius: 4px;
+            font-size: 0.82rem;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.7);
+            z-index: 300;
+            display: none;
+            animation: slideUp 0.25s ease;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        /* Responsive Breakpoints */
+        @media (max-width: 900px) {
+            .game-layout {
+                flex-direction: column;
+                align-items: center;
+            }
+            .sidebar {
+                width: 100%;
+                max-width: 720px;
+                flex-direction: row;
+                justify-content: space-around;
+            }
+            .grid {
+                aspect-ratio: auto;
+            }
+            .card {
+                min-height: 64px;
+                padding: 6px 4px;
+            }
+            .card-word {
+                font-size: 0.98rem;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .grid {
+                gap: 6px;
+            }
+            .card {
+                min-height: 54px;
+                padding: 4px 2px;
+            }
+            .card-word {
+                font-size: 0.82rem;
+                letter-spacing: 0;
+            }
+            .card-status-badge {
+                display: none;
+            }
+            .hud-bar {
+                flex-direction: row;
+                justify-content: space-between;
+                font-size: 0.75rem;
+            }
+            .turn-box {
+                gap: 6px;
+            }
+            .score-pill-container {
+                gap: 6px;
+            }
+            .sidebar {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="top-navbar">
+        <div class="system-status">
+            <div class="status-dot"></div>
+            <span>TERMINAL ID: <strong id="terminal-code">NEXUS 10.W.130</strong></span>
+        </div>
+        <div class="nav-controls">
+            <button class="nav-btn" id="btn-toggle-sound" onclick="toggleAudio()" title="Toggle Tactical SFX">
+                <span id="sound-icon">🔊 SFX ON</span>
+            </button>
+            <button class="nav-btn" onclick="resetToSetup()" title="Return to Intel Config">
+                ⚙ MISSION SETUP
+            </button>
+        </div>
+    </header>
+
+    <main id="setup-screen" class="screen active">
+        <div class="panel">
+            <h1>OPERATION: CODENAMES</h1>
+            <p class="subtitle">TACTICAL INTEL & VOCABULARY TRANSMISSION SYSTEM</p>
+            
+            <div class="form-group">
+                <label>SELECT INTEL REPOSITORY PRESET:</label>
+                <div class="preset-row">
+                    <button type="button" class="preset-btn active" onclick="loadPreset('cell_biology', this)">CELL BIOLOGY</button>
+                    <button type="button" class="preset-btn" onclick="loadPreset('genetics', this)">GENETICS</button>
+                    <button type="button" class="preset-btn" onclick="loadPreset('ecology', this)">ECOLOGY</button>
+                    <button type="button" class="preset-btn" onclick="loadPreset('circulatory_system', this)">CIRCULATORY SYSTEM</button>
+                    <button type="button" class="preset-btn" onclick="loadPreset('plant_biology', this)">PLANT BIOLOGY</button>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="custom-words">INTEL VOCABULARY REPOSITORY (MINIMUM 25 TERMS):</label>
+                <textarea id="custom-words" spellcheck="false" placeholder="Enter words separated by commas or lines..."></textarea>
+            </div>
+
+            <div class="settings-grid">
+                <div class="setting-box">
+                    <div>
+                        <div class="setting-label">DEPLOY ASSASSIN FILE</div>
+                        <div class="setting-desc">Instant mission failure if triggered</div>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" id="assassin-toggle" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+
+                <div class="setting-box">
+                    <div>
+                        <div class="setting-label">TACTICAL TURN TIMER</div>
+                        <div class="setting-desc">Time permitted per operative team</div>
+                    </div>
+                    <select id="timer-select" class="tactical-select">
+                        <option value="0">TIMER: OFF</option>
+                        <option value="60">60 SECONDS</option>
+                        <option value="90" selected>90 SECONDS</option>
+                        <option value="120">120 SECONDS</option>
+                    </select>
+                </div>
+
+                <div class="setting-box">
+                    <div>
+                        <div class="setting-label">FIRST ATTACKING TEAM</div>
+                        <div class="setting-desc">Initiates mission (takes 8 cards)</div>
+                    </div>
+                    <select id="starting-team-select" class="tactical-select">
+                        <option value="RANDOM">RANDOM</option>
+                        <option value="R">RED SQUAD FIRST</option>
+                        <option value="B">BLUE SQUAD FIRST</option>
+                    </select>
+                </div>
+
+                <div class="setting-box">
+                    <div>
+                        <div class="setting-label">PEEK BUTTON (PASSOVER)</div>
+                        <div class="setting-desc">Allow safe Spymaster Agent Map peek on desktop</div>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" id="peek-toggle" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+            </div>
+
+            <button class="btn-primary" onclick="proceedToBriefing()">SEARCH FOR SECRET AGENTS</button>
+        </div>
+    </main>
+
+    <!-- MISSION BRIEFING & INSTRUCTION SCREEN -->
+    <section id="briefing-screen" class="screen">
+        <div class="panel" style="max-width: 760px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                <span style="font-size: 0.72rem; color: var(--accent-gold); letter-spacing: 2px; font-weight: bold;">DIRECTIVE // OPERATIONAL PROTOCOL</span>
+                <span style="font-size: 0.72rem; color: #00ff66; letter-spacing: 1px;">CLEARANCE: LEVEL 5</span>
+            </div>
+            
+            <h1>MISSION BRIEFING</h1>
+            <p class="subtitle" style="margin-bottom: 18px;">READ CAREFULLY BEFORE ACCESSING THE FIELD MATRIX</p>
+
+            <div style="display: flex; flex-direction: column; gap: 14px; margin-bottom: 24px;">
+                <div style="background: #0b0f17; border: 1px solid var(--border-color); border-left: 4px solid var(--accent-gold); padding: 14px; border-radius: 4px;">
+                    <h3 style="color: var(--accent-gold); font-size: 0.95rem; margin-bottom: 4px; font-family: 'Chakra Petch', sans-serif;">
+                        1. TWO COMPETING SPY NETWORKS
+                    </h3>
+                    <p style="font-size: 0.8rem; line-height: 1.5; color: #c9d6e6;">
+                        Two rival intelligence agencies (<span style="color: var(--red-team); font-weight: bold;">RED SQUAD</span> and <span style="color: var(--blue-team); font-weight: bold;">BLUE SQUAD</span>) are racing against time. Both networks have undercover operatives deployed in the field under biological codenames. Your objective is to identify and make contact with all of your secret agents before the opposing network finds theirs.
+                    </p>
+                </div>
+
+                <div style="background: #0b0f17; border: 1px solid var(--border-color); border-left: 4px solid #2e7fe8; padding: 14px; border-radius: 4px;">
+                    <h3 style="color: #6fb0ff; font-size: 0.95rem; margin-bottom: 4px; font-family: 'Chakra Petch', sans-serif;">
+                        2. THE SPYMASTER & THE AGENT MAP
+                    </h3>
+                    <p style="font-size: 0.8rem; line-height: 1.5; color: #c9d6e6;">
+                        Each network designates <strong>one Spymaster</strong>. Spymasters possess the classified <strong>Agent Map</strong> (accessible via the Agent Map link, a separate tab, or secure peek), which reveals the true secret allegiance hidden beneath every codename on the grid. Spymasters transmit encrypted clues consisting of <strong>strictly one clue word and one number</strong> indicating how many field agents relate to that term.
+                    </p>
+                </div>
+
+                <div style="background: #0b0f17; border: 1px solid var(--border-color); border-left: 4px solid #00ff66; padding: 14px; border-radius: 4px;">
+                    <h3 style="color: #55ffa6; font-size: 0.95rem; margin-bottom: 4px; font-family: 'Chakra Petch', sans-serif;">
+                        3. FIELD OPERATIVE RECONNAISSANCE
+                    </h3>
+                    <p style="font-size: 0.8rem; line-height: 1.5; color: #c9d6e6;">
+                        Field operatives analyze the transmitted clue and collaborate to deduce which codenames conceal their agents. When convinced, an operative selects the card to reveal the agent's identity. 
+                    </p>
+                </div>
+
+                <div style="background: #0b0f17; border: 1px solid var(--border-color); border-left: 4px solid var(--red-team); padding: 14px; border-radius: 4px;">
+                    <h3 style="color: #ff7676; font-size: 0.95rem; margin-bottom: 4px; font-family: 'Chakra Petch', sans-serif;">
+                        4. CIVILIANS & THE LETHAL ASSASSIN
+                    </h3>
+                    <p style="font-size: 0.8rem; line-height: 1.5; color: #c9d6e6;">
+                        Revealing an innocent bystander or opposing agent immediately terminates your turn. Beware the <strong>Assassin File (☠)</strong>: uncovering this card triggers instant catastrophic mission failure and hands automatic victory to the opposing team!
+                    </p>
+                </div>
+            </div>
+
+            <div style="display: flex; gap: 12px;">
+                <button class="btn-action" style="padding: 14px 20px; font-size: 0.9rem;" onclick="returnToSetupFromBriefing()">
+                    ⇦ REVISE INTEL SETUP
+                </button>
+                <button class="btn-primary" style="flex: 1;" onclick="launchMissionFromBriefing()">
+                    PROCEED TO AGENT GRID ⇨
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <section id="game-screen" class="screen">
+        <!-- HUD Header -->
+        <div class="hud-bar">
+            <div class="turn-box">
+                <div id="turn-indicator" class="turn-tag red">
+                    <span id="turn-dot" style="display:inline-block;width:10px;height:10px;background:currentColor;border-radius:50%;"></span>
+                    <span id="turn-text">RED OPERATIVE TURN</span>
+                </div>
+                <div id="timer-box" class="timer-display">
+                    ⏱ <span id="time-remaining">01:30</span>
+                </div>
+            </div>
+
+            <div class="score-pill-container">
+                <div class="score-pill red">
+                    <span>RED REMAINING:</span>
+                    <span id="red-count">0</span>
+                </div>
+                <div class="score-pill blue">
+                    <span>BLUE REMAINING:</span>
+                    <span id="blue-count">0</span>
+                </div>
+                <button class="btn-action btn-pass-turn" id="btn-end-turn" onclick="handlePassTurn()">
+                    END TURN ⇥
+                </button>
+            </div>
+        </div>
+
+        <!-- Clue / Transmission Banner -->
+        <div class="clue-banner" id="clue-banner">
+            <div class="clue-info">
+                <span class="clue-badge">ACTIVE CLUE</span>
+                <span id="clue-display-text" class="clue-content">NO CLUE TRANSMITTED YET</span>
+            </div>
+            <div class="clue-inputs" id="clue-input-group">
+                <input type="text" id="clue-word-input" class="tactical-input" placeholder="CODEWORD..." style="width: 140px; text-transform: uppercase;">
+                <input type="number" id="clue-num-input" class="tactical-input" placeholder="#" min="0" max="9" style="width: 55px;">
+                <button class="btn-action" onclick="transmitClue()">TRANSMIT</button>
+            </div>
+        </div>
+
+        <!-- Main Game Layout -->
+        <div class="game-layout">
+            <!-- 5x5 Card Matrix -->
+            <div class="grid-wrapper">
+                <div id="grid" class="grid"></div>
+            </div>
+
+            <!-- Spymaster Sidebar (QR & Direct Key Link) -->
+            <!-- Spymaster Sidebar (Direct Key Links & Peek) -->
+            <aside class="sidebar" id="sidebar">
+                <h2 class="sidebar-title">SPYMASTER AGENT MAP</h2>
+                <div id="map-id-badge" style="background:#090c10; border:1px solid var(--accent-gold); color:var(--accent-gold); padding:4px 12px; border-radius:4px; font-family:'Chakra Petch', sans-serif; font-weight:700; font-size:0.95rem; letter-spacing:2px; width:100%;">
+                    MAP ID: MAP-01
+                </div>
+                <p class="sidebar-desc" id="sidebar-desc">
+                    Access live color-coded Agent Map (<span id="sidebar-map-ref" style="color:#fff;font-weight:bold;">MAP-01</span>) without revealing targets.
+                </p>
+                <div style="display:flex; flex-direction:column; gap:8px; width:100%;">
+                    <button class="copy-link-btn" onclick="openSpymasterTab()">
+                        📱 OPEN IN NEW TAB
+                    </button>
+                    <button class="copy-link-btn" onclick="copySpymasterUrl()">
+                        📋 COPY AGENT MAP LINK
+                    </button>
+                    <button class="copy-link-btn" id="btn-peek-key" onclick="togglePeekModal(true)">
+                        👁 PEEK AGENT MAP
+                    </button>
+                </div>
+            </aside>
+        </div>
+    </section>
+
+    <div id="peek-modal" class="peek-modal">
+        <div class="panel" style="max-width: 500px; text-align: center;">
+            <h2 style="color:var(--accent-gold); font-size: 1.4rem; margin-bottom: 6px; font-family:'Chakra Petch', sans-serif;">
+                RESTRICTED: SPYMASTER AGENT MAP
+            </h2>
+            <div id="peek-map-id" style="font-size:0.85rem; color:#00ff77; font-weight:bold; letter-spacing:2px; margin-bottom:10px;">
+                ASSIGNED KEY: MAP-01
+            </div>
+            <p style="font-size: 0.78rem; color: #ff8888; margin-bottom: 16px;">
+                WARNING: ONLY SPYMASTERS SHOULD VIEW THIS AGENT MAP. KEEP DISPLAY CONCEALED FROM FIELD AGENTS.
+            </p>
+            <div id="peek-grid" style="display:grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 20px; aspect-ratio: 1/1;"></div>
+            <button class="btn-primary" onclick="togglePeekModal(false)">CLOSE & CONCEAL</button>
+        </div>
+    </div>
+
+    <div id="overlay" class="overlay">
+        <div class="overlay-card">
+            <div id="radar" class="radar-sweep" style="display:none;"></div>
+            <h2 id="overlay-title" class="overlay-title">MISSION COMPLETE</h2>
+            <p id="overlay-subtitle" class="overlay-subtitle">RED TEAM VICTORIOUS</p>
+            
+            <div class="stats-summary">
+                <div class="stat-item">
+                    <span class="stat-name">TOTAL TURNS COMPLETED</span>
+                    <span class="stat-val" id="stat-turns">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-name">CIVILIAN CONTACTS</span>
+                    <span class="stat-val" id="stat-civilians">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-name">RED REMAINING</span>
+                    <span class="stat-val" id="stat-red-left">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-name">BLUE REMAINING</span>
+                    <span class="stat-val" id="stat-blue-left">0</span>
+                </div>
+            </div>
+
+            <div style="display:flex; gap:10px;">
+                <button class="btn-primary" onclick="restartSameBoard()">RESTART BOARD</button>
+                <button class="btn-action" style="flex:1; padding: 12px;" onclick="resetToSetup()">NEW MISSION</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Spymaster Share Link Modal (Fallback for Clipboard Restrictions) -->
+    <div id="share-modal" class="peek-modal">
+        <div class="panel" style="max-width: 500px; text-align: center;">
+            <h2 style="color:var(--accent-gold); font-size: 1.3rem; margin-bottom: 10px; font-family:'Chakra Petch', sans-serif;">
+                SPYMASTER AGENT MAP LINK
+            </h2>
+            <p style="font-size: 0.78rem; color: var(--text-muted); margin-bottom: 12px;">
+                Share this confidential link with your Spymaster to view the decrypted Agent Map on any secondary device:
+            </p>
+            <input type="text" id="share-link-input" readonly class="tactical-input" style="width: 100%; margin-bottom: 14px; text-align: center; font-size: 0.8rem; background: #07090d; padding: 10px; border-color: var(--accent-gold);">
+            <div style="display:flex; gap:10px;">
+                <button class="btn-primary" style="flex:1;" onclick="copyFromShareInput()">COPY TO CLIPBOARD</button>
+                <button class="btn-action" style="padding: 10px 18px;" onclick="toggleShareModal(false)">DISMISS</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification for Link Copy -->
+    <div id="toast" class="toast">LINK COPIED TO SECURE CLIPBOARD</div>
+
+<script>
+const AudioEngine = {
+    ctx: null,
+    muted: false,
+    
+    init() {
+        if (!this.ctx) {
+            const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+            this.ctx = new AudioContextClass();
+        }
+        if (this.ctx && this.ctx.state === 'suspended') {
+            this.ctx.resume();
+        }
+    },
+
+    playMechanicalClick() {
+        if (this.muted) return;
+        this.init();
+        try {
+            const now = this.ctx.currentTime;
+            const osc = this.ctx.createOscillator();
+            const gain = this.ctx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(650, now);
+            osc.frequency.exponentialRampToValueAtTime(80, now + 0.04);
+            gain.gain.setValueAtTime(0.2, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.04);
+            osc.connect(gain);
+            gain.connect(this.ctx.destination);
+            osc.start();
+            osc.stop(now + 0.04);
+        } catch(e) {}
+    },
+
+    playSuccess() {
+        if (this.muted) return;
+        this.init();
+        try {
+            const now = this.ctx.currentTime;
+            const notes = [523.25, 659.25, 783.99, 1046.50];
+            notes.forEach((f, idx) => {
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(f, now + idx * 0.06);
+                gain.gain.setValueAtTime(0.12, now + idx * 0.06);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.06 + 0.2);
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+                osc.start(now + idx * 0.06);
+                osc.stop(now + idx * 0.06 + 0.2);
+            });
+        } catch(e) {}
+    },
+
+    playFail() {
+        if (this.muted) return;
+        this.init();
+        try {
+            const now = this.ctx.currentTime;
+            const osc = this.ctx.createOscillator();
+            const gain = this.ctx.createGain();
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(180, now);
+            osc.frequency.exponentialRampToValueAtTime(45, now + 0.28);
+            gain.gain.setValueAtTime(0.25, now);
+            gain.gain.exponentialRampToValueAtTime(0.01, now + 0.28);
+            osc.connect(gain);
+            gain.connect(this.ctx.destination);
+            osc.start();
+            osc.stop(now + 0.28);
+        } catch(e) {}
+    },
+
+    playAssassinAlarm() {
+        if (this.muted) return;
+        this.init();
+        try {
+            const now = this.ctx.currentTime;
+            const osc = this.ctx.createOscillator();
+            const gain = this.ctx.createGain();
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(220, now);
+            osc.frequency.linearRampToValueAtTime(580, now + 0.15);
+            osc.frequency.linearRampToValueAtTime(200, now + 0.3);
+            osc.frequency.linearRampToValueAtTime(600, now + 0.45);
+            gain.gain.setValueAtTime(0.35, now);
+            gain.gain.exponentialRampToValueAtTime(0.01, now + 0.75);
+            osc.connect(gain);
+            gain.connect(this.ctx.destination);
+            osc.start();
+            osc.stop(now + 0.75);
+        } catch(e) {}
+    },
+
+    playTick() {
+        if (this.muted) return;
+        this.init();
+        try {
+            const now = this.ctx.currentTime;
+            const osc = this.ctx.createOscillator();
+            const gain = this.ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(900, now);
+            gain.gain.setValueAtTime(0.04, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.02);
+            osc.connect(gain);
+            gain.connect(this.ctx.destination);
+            osc.start();
+            osc.stop(now + 0.02);
+        } catch(e) {}
+    }
+};
+
+function toggleAudio() {
+    AudioEngine.muted = !AudioEngine.muted;
+    const label = document.getElementById('sound-icon');
+    if (label) label.innerText = AudioEngine.muted ? '🔇 SFX MUTED' : '🔊 SFX ON';
+    if (!AudioEngine.muted) AudioEngine.playMechanicalClick();
+}
+
+const WORD_PRESETS = {
+    cell_biology: [
+        "MITOCHONDRIA", "RIBOSOME", "NUCLEUS", "CYTOPLASM", "CELL MEMBRANE",
+        "CELL WALL", "CHLOROPLAST", "VACUOLE", "ORGANELLE", "TISSUE",
+        "ORGAN", "ORGAN SYSTEM", "ENZYME", "ACTIVE SITE", "DENATURED",
+        "SUBSTRATE", "DIFFUSION", "OSMOSIS", "ACTIVE TRANSPORT", "CONCENTRATION GRADIENT",
+        "TURGID", "FLACCID", "PLASMOLYSED", "ATP", "AEROBIC RESPIRATION",
+        "ANAEROBIC RESPIRATION", "LACTIC ACID", "CARRIER PROTEIN", "CELL DIFFERENTIATION", "STEM CELL",
+        "MAGNIFICATION", "RESOLVING POWER", "LIPID", "GLYCOGEN", "CELLULOSE"
+    ],
+    genetics: [
+        "DNA", "RNA", "CHROMOSOME", "GENE", "ALLELE",
+        "DOMINANT", "RECESSIVE", "HOMOZYGOUS", "HETEROZYGOUS", "PHENOTYPE",
+        "GENOTYPE", "CODOMINANCE", "PEDIGREE CHART", "PUNNETT SQUARE", "MITOSIS",
+        "MEIOSIS", "DIPLOID", "HAPLOID", "GAMETE", "ZYGOTE",
+        "MUTATION", "NUCLEOTIDE", "ADENINE", "THYMINE", "CYTOSINE",
+        "GUANINE", "URACIL", "TRANSCRIPTION", "TRANSLATION", "MESSENGER RNA",
+        "TRANSFER RNA", "CODON", "ANTICODON", "SELECTIVE BREEDING", "GENETIC MODIFICATION"
+    ],
+    ecology: [
+        "POPULATION", "COMMUNITY", "HABITAT", "ECOSYSTEM", "BIOTIC FACTOR",
+        "ABIOTIC FACTOR", "PRODUCER", "PRIMARY CONSUMER", "SECONDARY CONSUMER", "DECOMPOSER",
+        "TROPHIC LEVEL", "FOOD CHAIN", "FOOD WEB", "PYRAMID OF NUMBERS", "PYRAMID OF BIOMASS",
+        "PYRAMID OF ENERGY", "QUADRAT", "BIODIVERSITY", "CARBON CYCLE", "NITROGEN CYCLE",
+        "NITRIFYING BACTERIA", "DENITRIFYING BACTERIA", "NITROGEN FIXATION", "DECOMPOSITION", "EUTROPHICATION",
+        "LEACHING", "DEFORESTATION", "GREENHOUSE GAS", "GLOBAL WARMING", "PESTICIDE",
+        "BIOACCUMULATION", "COMBUSTION", "PHOTOSYNTHESIS", "RESPIRATION", "PREDATOR"
+    ],
+    circulatory_system: [
+        "HEART", "ATRIUM", "VENTRICLE", "AORTA", "VENA CAVA",
+        "PULMONARY ARTERY", "PULMONARY VEIN", "CORONARY ARTERY", "CARDIAC MUSCLE", "PACEMAKER",
+        "TRICUSPID VALVE", "BICUSPID VALVE", "SEMILUNAR VALVE", "ARTERY", "VEIN",
+        "CAPILLARY", "LUMEN", "VALVE", "BLOOD PRESSURE", "OXYGENATED",
+        "DEOXYGENATED", "HAEMOGLOBIN", "OXYHAEMOGLOBIN", "RED BLOOD CELL", "WHITE BLOOD CELL",
+        "PHAGOCYTE", "LYMPHOCYTE", "ANTIBODY", "PLATELET", "BLOOD PLASMA",
+        "CORONARY HEART DISEASE", "HEPATIC ARTERY", "HEPATIC VEIN", "RENAL ARTERY", "RENAL VEIN"
+    ],
+    plant_biology: [
+        "PHOTOSYNTHESIS", "CHLOROPHYLL", "STOMATA", "GUARD CELL", "PALISADE MESOPHYLL",
+        "SPONGY MESOPHYLL", "WAXY CUTICLE", "UPPER EPIDERMIS", "XYLEM", "PHLOEM",
+        "TRANSPIRATION", "TRANSLOCATION", "ROOT HAIR CELL", "TRANSPIRATION STREAM", "LIGNIN",
+        "VASCULAR BUNDLE", "STARCH", "SUCROSE", "MINERAL IONS", "MAGNESIUM",
+        "NITRATE", "PHOTOTROPISM", "GEOTROPISM", "AUXIN", "PETAL",
+        "ANTHER", "FILAMENT", "STAMEN", "STIGMA", "STYLE",
+        "OVARY", "POLLEN TUBE", "GERMINATION", "COTYLEDON", "SEED COAT"
+    ]
+};
+
+let gameState = {
+    mapId: 'MAP-01',
+    words: [],
+    layout: [],
+    revealed: [],
+    turn: 'R',
+    redLeft: 0,
+    blueLeft: 0,
+    isSpymasterView: false,
+    activeClue: null,
+    totalTurns: 1,
+    civiliansHit: 0,
+    timerLimit: 90,
+    timerCurrent: 90,
+    timerInterval: null
+};
+
+// --- 50 PRE-PLANNED DETERMINISTIC AGENT MAPS ---
+// Maps 01-25: Red Team goes first (8 Red, 7 Blue, 9 Neutral, 1 Assassin)
+// Maps 26-50: Blue Team goes first (8 Blue, 7 Red, 9 Neutral, 1 Assassin)
+const PREPLANNED_AGENT_MAPS = (() => {
+    const maps = {};
+    for (let i = 1; i <= 50; i++) {
+        const id = `MAP-${String(i).padStart(2, '0')}`;
+        const firstTurn = i <= 25 ? 'R' : 'B';
+        const redCount = firstTurn === 'R' ? 8 : 7;
+        const blueCount = firstTurn === 'B' ? 8 : 7;
+        const neutralCount = 9;
+        const deck = [
+            ...Array(redCount).fill('R'),
+            ...Array(blueCount).fill('B'),
+            ...Array(neutralCount).fill('N'),
+            'A'
+        ];
+        // Deterministic Fisher-Yates shuffle seeded uniquely by map index i
+        let seed = (i * 9301 + 49297) % 233280;
+        const nextRand = () => {
+            seed = (seed * 9301 + 49297) % 233280;
+            return seed / 233280;
+        };
+        for (let k = deck.length - 1; k > 0; k--) {
+            const j = Math.floor(nextRand() * (k + 1));
+            [deck[k], deck[j]] = [deck[j], deck[k]];
+        }
+        maps[id] = {
+            id,
+            firstTurn,
+            layout: deck
+        };
+    }
+    return maps;
+})();
+
+function getResolvedLayout(mapId, hasAssassin) {
+    const template = PREPLANNED_AGENT_MAPS[mapId] || PREPLANNED_AGENT_MAPS['MAP-01'];
+    const layout = [...template.layout];
+    if (!hasAssassin) {
+        const aIdx = layout.indexOf('A');
+        if (aIdx !== -1) layout[aIdx] = 'N';
+    }
+    return {
+        firstTurn: template.firstTurn,
+        layout
+    };
+}
+
+function parseHashAndParams() {
+    const rawHash = window.location.hash.replace(/^#/, '');
+    const urlParams = new URLSearchParams(window.location.search);
+    const hashParams = new URLSearchParams(rawHash.includes('=') ? rawHash : '');
+
+    const rawMap = urlParams.get('map') || hashParams.get('map') || '';
+    const mapMatch = rawMap.toUpperCase().match(/^MAP-(\d{1,2})$/);
+    let mapId = '';
+    if (mapMatch) {
+        const num = Math.min(50, Math.max(1, parseInt(mapMatch[1], 10)));
+        mapId = `MAP-${String(num).padStart(2, '0')}`;
+    }
+
+    const modeParam = urlParams.get('mode') || hashParams.get('mode');
+    const isSpymaster = modeParam === 'spymaster' || (Boolean(mapId) && modeParam !== 'host');
+    const noAssassin = (urlParams.get('assassin') || hashParams.get('assassin')) === '0';
+
+    let words = null;
+    const rawWords = urlParams.get('w') || hashParams.get('w');
+    if (rawWords) {
+        try {
+            const decoded = decodeURIComponent(atob(rawWords.replace(/-/g, '+').replace(/_/g, '/')));
+            const parsed = JSON.parse(decoded);
+            if (Array.isArray(parsed) && parsed.length === 25) {
+                words = parsed;
+            }
+        } catch(e) {}
+    }
+
+    return { mapId, isSpymaster, noAssassin, words };
+}
+
+let syncChannel = null;
+try {
+    syncChannel = new BroadcastChannel('codenames_tactical_sync');
+    syncChannel.onmessage = (event) => {
+        if (!event.data || event.data.mapId !== gameState.mapId) return;
+        gameState.revealed = event.data.revealed;
+        gameState.turn = event.data.turn;
+        gameState.activeClue = event.data.activeClue;
+        gameState.redLeft = gameState.layout.filter((x, idx) => x === 'R' && !gameState.revealed[idx]).length;
+        gameState.blueLeft = gameState.layout.filter((x, idx) => x === 'B' && !gameState.revealed[idx]).length;
+        renderBoard();
+        updateClueDisplay();
+    };
+} catch(e) {}
+
+window.addEventListener('storage', (e) => {
+    if (e.key === 'codenames_active_state' && e.newValue) {
+        try {
+            const parsed = JSON.parse(e.newValue);
+            if (parsed.mapId === gameState.mapId) {
+                gameState.revealed = parsed.revealed;
+                gameState.turn = parsed.turn;
+                gameState.activeClue = parsed.activeClue;
+                gameState.redLeft = gameState.layout.filter((x, idx) => x === 'R' && !gameState.revealed[idx]).length;
+                gameState.blueLeft = gameState.layout.filter((x, idx) => x === 'B' && !gameState.revealed[idx]).length;
+                renderBoard();
+                updateClueDisplay();
+            }
+        } catch(err) {}
+    }
+});
+
+function broadcastSyncState() {
+    const statePayload = {
+        mapId: gameState.mapId,
+        words: gameState.words,
+        revealed: gameState.revealed,
+        turn: gameState.turn,
+        activeClue: gameState.activeClue
+    };
+    try {
+        localStorage.setItem('codenames_active_state', JSON.stringify(statePayload));
+    } catch(e) {}
+    if (syncChannel) {
+        try { syncChannel.postMessage(statePayload); } catch(e) {}
+    }
+}
+
+function loadPreset(key, btn) {
+    AudioEngine.playMechanicalClick();
+    document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+    const words = WORD_PRESETS[key] || WORD_PRESETS.cell_biology;
+    const textarea = document.getElementById('custom-words');
+    if (textarea) {
+        textarea.value = words.join(', ');
+    }
+}
+
+function proceedToBriefing() {
+    AudioEngine.playMechanicalClick();
+    const rawText = document.getElementById('custom-words').value;
+    let pool = rawText.split(/[\n,]+/).map(w => w.trim().toUpperCase()).filter(w => w.length > 0);
+    pool = [...new Set(pool)];
+
+    if (pool.length < 25) {
+        showToast(`MINIMUM 25 UNIQUE TERMS REQUIRED (CURRENT: ${pool.length})`);
+        return;
+    }
+
+    document.getElementById('setup-screen').classList.remove('active');
+    document.getElementById('briefing-screen').classList.add('active');
+}
+
+function returnToSetupFromBriefing() {
+    AudioEngine.playMechanicalClick();
+    document.getElementById('briefing-screen').classList.remove('active');
+    document.getElementById('setup-screen').classList.add('active');
+}
+
+function launchMissionFromBriefing() {
+    AudioEngine.playMechanicalClick();
+    const rawText = document.getElementById('custom-words').value;
+    let pool = rawText.split(/[\n,]+/).map(w => w.trim().toUpperCase()).filter(w => w.length > 0);
+    pool = [...new Set(pool)];
+
+    // Fisher-Yates shuffle to select 25 words
+    for (let i = pool.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [pool[i], pool[j]] = [pool[j], pool[i]];
+    }
+    const selectedWords = pool.slice(0, 25);
+
+    const startPreference = document.getElementById('starting-team-select').value;
+    let mapNum;
+    if (startPreference === 'R') {
+        mapNum = Math.floor(Math.random() * 25) + 1; // MAP-01 to MAP-25
+    } else if (startPreference === 'B') {
+        mapNum = Math.floor(Math.random() * 25) + 26; // MAP-26 to MAP-50
+    } else {
+        mapNum = Math.floor(Math.random() * 50) + 1; // MAP-01 to MAP-50
+    }
+
+    const mapId = `MAP-${String(mapNum).padStart(2, '0')}`;
+    const hasAssassin = document.getElementById('assassin-toggle').checked;
+    const resolved = getResolvedLayout(mapId, hasAssassin);
+
+    const timerVal = parseInt(document.getElementById('timer-select').value, 10) || 0;
+
+    gameState = {
+        mapId,
+        words: selectedWords,
+        layout: resolved.layout,
+        revealed: new Array(25).fill(false),
+        turn: resolved.firstTurn,
+        redLeft: resolved.layout.filter(x => x === 'R').length,
+        blueLeft: resolved.layout.filter(x => x === 'B').length,
+        isSpymasterView: false,
+        activeClue: null,
+        totalTurns: 1,
+        civiliansHit: 0,
+        timerLimit: timerVal,
+        timerCurrent: timerVal,
+        timerInterval: null
+    };
+
+    broadcastSyncState();
+    activateGameScreen();
+}
+
+function activateGameScreen() {
+    document.getElementById('setup-screen').classList.remove('active');
+    document.getElementById('briefing-screen').classList.remove('active');
+    document.getElementById('overlay').classList.remove('active');
+    document.getElementById('game-screen').classList.add('active');
+
+    const mapBadge = document.getElementById('map-id-badge');
+    const sidebarRef = document.getElementById('sidebar-map-ref');
+    const peekMapId = document.getElementById('peek-map-id');
+    if (mapBadge) mapBadge.innerText = `MAP ID: ${gameState.mapId}`;
+    if (sidebarRef) sidebarRef.innerText = gameState.mapId;
+    if (peekMapId) peekMapId.innerText = `ASSIGNED KEY: ${gameState.mapId}`;
+
+    const peekToggle = document.getElementById('peek-toggle');
+    const peekBtn = document.getElementById('btn-peek-key');
+    if (peekBtn && peekToggle) {
+        peekBtn.style.display = peekToggle.checked ? 'block' : 'none';
+    }
+
+    if (gameState.isSpymasterView) {
+        document.body.classList.add('spymaster-mode');
+        const sidebar = document.getElementById('sidebar');
+        if (sidebar) sidebar.style.display = 'none';
+        const endTurnBtn = document.getElementById('btn-end-turn');
+        if (endTurnBtn) endTurnBtn.style.display = 'none';
+    } else {
+        document.body.classList.remove('spymaster-mode');
+        const sidebar = document.getElementById('sidebar');
+        if (sidebar) sidebar.style.display = 'flex';
+        const endTurnBtn = document.getElementById('btn-end-turn');
+        if (endTurnBtn) endTurnBtn.style.display = 'inline-block';
+    }
+
+    renderBoard();
+    updateClueDisplay();
+    startTimer();
+}
+
+function loadGameFromUrl() {
+    const parsed = parseHashAndParams();
+    if (!parsed.mapId) return false;
+
+    const resolved = getResolvedLayout(parsed.mapId, !parsed.noAssassin);
+    let words = parsed.words;
+
+    if (!words) {
+        try {
+            const saved = JSON.parse(localStorage.getItem('codenames_active_state') || '{}');
+            if (saved.mapId === parsed.mapId && Array.isArray(saved.words) && saved.words.length === 25) {
+                words = saved.words;
+            }
+        } catch(e) {}
+    }
+
+    if (!words) {
+        words = WORD_PRESETS.cell_biology.slice(0, 25);
+    }
+
+    let revealed = new Array(25).fill(false);
+    let turn = resolved.firstTurn;
+    let activeClue = null;
+
+    try {
+        const saved = JSON.parse(localStorage.getItem('codenames_active_state') || '{}');
+        if (saved.mapId === parsed.mapId) {
+            if (Array.isArray(saved.revealed) && saved.revealed.length === 25) {
+                revealed = saved.revealed;
+            }
+            if (saved.turn === 'R' || saved.turn === 'B') {
+                turn = saved.turn;
+            }
+            if (saved.activeClue) {
+                activeClue = saved.activeClue;
+            }
+        }
+    } catch(e) {}
+
+    gameState = {
+        mapId: parsed.mapId,
+        words,
+        layout: resolved.layout,
+        revealed,
+        turn,
+        redLeft: resolved.layout.filter((x, idx) => x === 'R' && !revealed[idx]).length,
+        blueLeft: resolved.layout.filter((x, idx) => x === 'B' && !revealed[idx]).length,
+        isSpymasterView: parsed.isSpymaster,
+        activeClue,
+        totalTurns: 1,
+        civiliansHit: 0,
+        timerLimit: 0,
+        timerCurrent: 0,
+        timerInterval: null
+    };
+
+    activateGameScreen();
+    return true;
+}
+
+function renderBoard() {
+    const grid = document.getElementById('grid');
+    if (!grid) return;
+    grid.innerHTML = '';
+
+    document.getElementById('red-count').innerText = gameState.redLeft;
+    document.getElementById('blue-count').innerText = gameState.blueLeft;
+
+    const turnEl = document.getElementById('turn-indicator');
+    const turnText = document.getElementById('turn-text');
+    if (gameState.turn === 'R') {
+        turnEl.className = 'turn-tag red';
+        turnText.innerText = 'RED OPERATIVE TURN';
+    } else {
+        turnEl.className = 'turn-tag blue';
+        turnText.innerText = 'BLUE OPERATIVE TURN';
+    }
+
+    gameState.words.forEach((word, idx) => {
+        const card = document.createElement('div');
+        card.className = 'card';
+
+        const crosshair = document.createElement('span');
+        crosshair.className = 'card-crosshair';
+        crosshair.innerText = '✛';
+        card.appendChild(crosshair);
+
+        const wordEl = document.createElement('div');
+        wordEl.className = 'card-word';
+        wordEl.innerText = word;
+        card.appendChild(wordEl);
+
+        const badgeEl = document.createElement('div');
+        badgeEl.className = 'card-status-badge';
+
+        const type = gameState.layout[idx];
+        const isRevealed = gameState.revealed[idx];
+
+        if (gameState.isSpymasterView) {
+            card.classList.add('spymaster-card');
+            if (type === 'R') { card.classList.add('key-red'); badgeEl.innerText = 'RED AGENT'; }
+            else if (type === 'B') { card.classList.add('key-blue'); badgeEl.innerText = 'BLUE AGENT'; }
+            else if (type === 'N') { card.classList.add('key-neutral'); badgeEl.innerText = 'CIVILIAN'; }
+            else if (type === 'A') { card.classList.add('key-assassin'); badgeEl.innerText = 'ASSASSIN'; }
+
+            if (isRevealed) card.classList.add('revealed');
+        } else {
+            if (isRevealed) {
+                card.classList.add('revealed');
+                if (type === 'R') { card.classList.add('revealed-red'); badgeEl.innerText = 'RED AGENT'; }
+                else if (type === 'B') { card.classList.add('revealed-blue'); badgeEl.innerText = 'BLUE AGENT'; }
+                else if (type === 'N') { card.classList.add('revealed-neutral'); badgeEl.innerText = 'CIVILIAN'; }
+                else if (type === 'A') { card.classList.add('revealed-assassin'); badgeEl.innerText = 'ASSASSIN'; }
+            } else {
+                badgeEl.innerText = 'TARGET';
+                card.onclick = () => handleCardClick(idx);
+            }
+        }
+
+        card.appendChild(badgeEl);
+        grid.appendChild(card);
+    });
+}
+
+function handleCardClick(idx) {
+    if (gameState.revealed[idx] || gameState.isSpymasterView) return;
+
+    gameState.revealed[idx] = true;
+    const cardType = gameState.layout[idx];
+
+    if (cardType === gameState.turn) {
+        AudioEngine.playSuccess();
+        if (cardType === 'R') gameState.redLeft--;
+        if (cardType === 'B') gameState.blueLeft--;
+
+        broadcastSyncState();
+        renderBoard();
+
+        if (gameState.redLeft === 0) {
+            triggerEndGame('R', 'MISSION SUCCESS: RED OPERATIVES SUCCESSFULLY LOCATED ALL THEIR SECRET AGENTS');
+            return;
+        }
+        if (gameState.blueLeft === 0) {
+            triggerEndGame('B', 'MISSION SUCCESS: BLUE OPERATIVES SUCCESSFULLY LOCATED ALL THEIR SECRET AGENTS');
+            return;
+        }
+    } else if (cardType === 'A') {
+        AudioEngine.playAssassinAlarm();
+        const losingSquad = gameState.turn === 'R' ? 'RED SQUAD' : 'BLUE SQUAD';
+        const winner = gameState.turn === 'R' ? 'B' : 'R';
+        broadcastSyncState();
+        renderBoard();
+        triggerEndGame(winner, `CATASTROPHIC FAILURE: ${losingSquad} WERE ALL ASSASSINATED`);
+        return;
+    } else {
+        AudioEngine.playFail();
+        if (cardType === 'R') gameState.redLeft--;
+        if (cardType === 'B') gameState.blueLeft--;
+        if (cardType === 'N') gameState.civiliansHit++;
+
+        broadcastSyncState();
+        renderBoard();
+
+        if (gameState.redLeft === 0) {
+            triggerEndGame('R', 'MISSION SUCCESS: RED OPERATIVES SUCCESSFULLY LOCATED ALL THEIR SECRET AGENTS');
+            return;
+        }
+        if (gameState.blueLeft === 0) {
+            triggerEndGame('B', 'MISSION SUCCESS: BLUE OPERATIVES SUCCESSFULLY LOCATED ALL THEIR SECRET AGENTS');
+            return;
+        }
+
+        switchTurn();
+    }
+}
+
+function handlePassTurn() {
+    if (gameState.isSpymasterView) return;
+    AudioEngine.playMechanicalClick();
+    switchTurn();
+}
+
+function switchTurn() {
+    gameState.turn = gameState.turn === 'R' ? 'B' : 'R';
+    gameState.totalTurns++;
+    gameState.activeClue = null;
+    updateClueDisplay();
+    broadcastSyncState();
+    renderBoard();
+    startTimer();
+}
+
+function transmitClue() {
+    const wordInput = document.getElementById('clue-word-input');
+    const numInput = document.getElementById('clue-num-input');
+    const word = (wordInput.value || '').trim().toUpperCase();
+    const num = numInput.value.trim();
+
+    if (!word) {
+        showToast('ENTER A VALID CODEWORD BEFORE TRANSMITTING');
+        return;
+    }
+
+    AudioEngine.playMechanicalClick();
+    gameState.activeClue = {
+        word,
+        count: num === '' ? '∞' : num,
+        team: gameState.turn
+    };
+
+    wordInput.value = '';
+    numInput.value = '';
+    updateClueDisplay();
+    broadcastSyncState();
+}
+
+function updateClueDisplay() {
+    const displayEl = document.getElementById('clue-display-text');
+    if (!displayEl) return;
+    if (!gameState.activeClue) {
+        displayEl.innerText = 'NO CLUE TRANSMITTED YET';
+        displayEl.style.color = '#8c98a9';
+    } else {
+        const teamPrefix = gameState.activeClue.team === 'R' ? '[RED]' : '[BLUE]';
+        displayEl.innerText = `${teamPrefix} ${gameState.activeClue.word} : ${gameState.activeClue.count}`;
+        displayEl.style.color = '#00ff88';
+    }
+}
+
+function startTimer() {
+    if (gameState.timerInterval) {
+        clearInterval(gameState.timerInterval);
+        gameState.timerInterval = null;
+    }
+
+    const timerBox = document.getElementById('timer-box');
+    if (!gameState.timerLimit || gameState.timerLimit <= 0) {
+        if (timerBox) timerBox.style.display = 'none';
+        return;
+    }
+
+    if (timerBox) {
+        timerBox.style.display = 'flex';
+        timerBox.classList.remove('critical');
+    }
+
+    gameState.timerCurrent = gameState.timerLimit;
+    updateTimerDisplay();
+
+    gameState.timerInterval = setInterval(() => {
+        gameState.timerCurrent--;
+        updateTimerDisplay();
+
+        if (gameState.timerCurrent <= 10 && gameState.timerCurrent > 0) {
+            if (timerBox) timerBox.classList.add('critical');
+            AudioEngine.playTick();
+        }
+
+        if (gameState.timerCurrent <= 0) {
+            clearInterval(gameState.timerInterval);
+            gameState.timerInterval = null;
+            AudioEngine.playFail();
+            showToast('TURN TIMER EXPIRED — PASSING TURN');
+            switchTurn();
+        }
+    }, 1000);
+}
+
+function updateTimerDisplay() {
+    const el = document.getElementById('time-remaining');
+    if (!el) return;
+    const mins = Math.floor(Math.max(0, gameState.timerCurrent) / 60);
+    const secs = Math.max(0, gameState.timerCurrent) % 60;
+    el.innerText = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+}
+
+function getSpymasterUrl() {
+    const baseUrl = window.location.href.split('#')[0].split('?')[0];
+    const hasAssassin = gameState.layout.includes('A');
+    const assassinQuery = hasAssassin ? '' : '&assassin=0';
+    let encodedWords = '';
+    try {
+        const b64 = btoa(encodeURIComponent(JSON.stringify(gameState.words)));
+        encodedWords = '&w=' + b64.replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    } catch(e) {}
+    return `${baseUrl}?mode=spymaster&map=${gameState.mapId}${assassinQuery}#mode=spymaster&map=${gameState.mapId}${assassinQuery}${encodedWords}`;
+}
+
+function openSpymasterTab() {
+    AudioEngine.playMechanicalClick();
+    const url = getSpymasterUrl();
+    window.open(url, '_blank');
+}
+
+function copySpymasterUrl() {
+    AudioEngine.playMechanicalClick();
+    const url = getSpymasterUrl();
+    const shareInput = document.getElementById('share-link-input');
+    if (shareInput) shareInput.value = url;
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(() => {
+            showToast('AGENT MAP LINK COPIED TO CLIPBOARD');
+        }).catch(() => {
+            toggleShareModal(true);
+        });
+    } else {
+        toggleShareModal(true);
+    }
+}
+
+function copyFromShareInput() {
+    const input = document.getElementById('share-link-input');
+    if (!input) return;
+    input.select();
+    input.setSelectionRange(0, 99999);
+    try {
+        document.execCommand('copy');
+        showToast('AGENT MAP LINK COPIED TO CLIPBOARD');
+        toggleShareModal(false);
+    } catch(e) {
+        showToast('PRESS CTRL+C / CMD+C TO COPY');
+    }
+}
+
+function toggleShareModal(show) {
+    const modal = document.getElementById('share-modal');
+    if (!modal) return;
+    if (show) modal.classList.add('active');
+    else modal.classList.remove('active');
+}
+
+function togglePeekModal(show) {
+    AudioEngine.playMechanicalClick();
+    const modal = document.getElementById('peek-modal');
+    if (!modal) return;
+
+    if (show) {
+        const peekGrid = document.getElementById('peek-grid');
+        peekGrid.innerHTML = '';
+        gameState.words.forEach((word, idx) => {
+            const cell = document.createElement('div');
+            const type = gameState.layout[idx];
+            cell.style.padding = '4px';
+            cell.style.borderRadius = '4px';
+            cell.style.fontSize = '0.68rem';
+            cell.style.fontWeight = 'bold';
+            cell.style.display = 'flex';
+            cell.style.alignItems = 'center';
+            cell.style.justifyContent = 'center';
+            cell.style.textAlign = 'center';
+            cell.style.wordBreak = 'break-word';
+            cell.innerText = word;
+
+            if (type === 'R') {
+                cell.style.background = '#e23b3b';
+                cell.style.color = '#fff';
+            } else if (type === 'B') {
+                cell.style.background = '#2e7fe8';
+                cell.style.color = '#fff';
+            } else if (type === 'A') {
+                cell.style.background = '#090000';
+                cell.style.border = '1px solid #ff2222';
+                cell.style.color = '#ff4747';
+            } else {
+                cell.style.background = '#2b3342';
+                cell.style.color = '#a0aec0';
+            }
+
+            if (gameState.revealed[idx]) {
+                cell.style.opacity = '0.28';
+                cell.style.textDecoration = 'line-through';
+            }
+
+            peekGrid.appendChild(cell);
+        });
+        modal.classList.add('active');
+    } else {
+        modal.classList.remove('active');
+    }
+}
+
+function triggerEndGame(winner, message) {
+    if (gameState.timerInterval) {
+        clearInterval(gameState.timerInterval);
+        gameState.timerInterval = null;
+    }
+
+    const overlay = document.getElementById('overlay');
+    const title = document.getElementById('overlay-title');
+    const subtitle = document.getElementById('overlay-subtitle');
+    const radar = document.getElementById('radar');
+
+    document.getElementById('stat-turns').innerText = gameState.totalTurns;
+    document.getElementById('stat-civilians').innerText = gameState.civiliansHit;
+    document.getElementById('stat-red-left').innerText = gameState.redLeft;
+    document.getElementById('stat-blue-left').innerText = gameState.blueLeft;
+
+    if (message.includes('ASSASSINATED')) {
+        overlay.classList.add('lockout-bg');
+        radar.style.display = 'none';
+        title.innerText = 'MISSION COMPROMISED';
+        title.style.color = '#ff3838';
+    } else {
+        overlay.classList.remove('lockout-bg');
+        radar.style.display = 'block';
+        title.innerText = winner === 'R' ? 'RED TEAM VICTORIOUS' : 'BLUE TEAM VICTORIOUS';
+        title.style.color = winner === 'R' ? 'var(--red-team)' : 'var(--blue-team)';
+    }
+
+    subtitle.innerText = message;
+    overlay.classList.add('active');
+}
+
+function restartSameBoard() {
+    AudioEngine.playMechanicalClick();
+    const hasAssassin = gameState.layout.includes('A');
+    const resolved = getResolvedLayout(gameState.mapId, hasAssassin);
+
+    gameState.revealed = new Array(25).fill(false);
+    gameState.turn = resolved.firstTurn;
+    gameState.redLeft = resolved.layout.filter(x => x === 'R').length;
+    gameState.blueLeft = resolved.layout.filter(x => x === 'B').length;
+    gameState.activeClue = null;
+    gameState.totalTurns = 1;
+    gameState.civiliansHit = 0;
+
+    document.getElementById('overlay').classList.remove('active');
+    broadcastSyncState();
+    renderBoard();
+    updateClueDisplay();
+    startTimer();
+}
+
+function resetToSetup() {
+    AudioEngine.playMechanicalClick();
+    if (gameState.timerInterval) {
+        clearInterval(gameState.timerInterval);
+        gameState.timerInterval = null;
+    }
+    document.body.classList.remove('spymaster-mode');
+    document.getElementById('overlay').classList.remove('active');
+    document.getElementById('briefing-screen').classList.remove('active');
+    document.getElementById('game-screen').classList.remove('active');
+    document.getElementById('setup-screen').classList.add('active');
+
+    if (window.location.hash || window.location.search) {
+        try {
+            window.history.replaceState(null, '', window.location.pathname);
+        } catch(e) {
+            window.location.hash = '';
+        }
+    }
+}
+
+function showToast(msg) {
+    const toast = document.getElementById('toast');
+    if (!toast) return;
+    toast.innerText = msg;
+    toast.style.display = 'block';
+    clearTimeout(toast._timeout);
+    toast._timeout = setTimeout(() => {
+        toast.style.display = 'none';
+    }, 3000);
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+    const defaultBtn = document.querySelector('.preset-btn.active');
+    loadPreset('cell_biology', defaultBtn);
+
+    if (!loadGameFromUrl()) {
+        document.getElementById('setup-screen').classList.add('active');
+    }
+});
+</script>
+</body>
+</html>
